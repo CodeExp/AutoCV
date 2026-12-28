@@ -14,3 +14,9 @@ Planned features :
 Technologies :
 - [ElectronJS](https://www.electronjs.org/)
 - [React](https://react.dev/)
+
+## License
+
+Copyright (C) 2014-2026 Alexandre Achain
+
+AutoCV is free software, licensed under the [GNU Affero General Public License, version 3](LICENSE) (`AGPL-3.0-only`). If you distribute a modified version, or let people use one over a network, you must make its source code available to them under the same license.
