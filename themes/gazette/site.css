@@ -32,8 +32,8 @@ a:hover { text-decoration-thickness: 2px; }
 .card { border: 0; border-top: 1px solid var(--ink); background: none; }
 .card-text { padding: 1rem 0 0; }
 .card img, .cover { margin-top: 1rem; }
-.card h3 { font-size: 1.5rem; }
-.card:hover h3 a { text-decoration-thickness: 2px; }
+.card :is(h2, h3) { font-size: 1.5rem; }
+.card:hover :is(h2, h3) a { text-decoration-thickness: 2px; }
 .cover { background: var(--surface); color: var(--accent-text); border: 1px solid var(--line); font-weight: 400; font-style: italic; font-size: 6rem; }
 .closing { border-top: 4px double var(--ink); text-align: center; }
 .closing p { margin-inline: auto; }

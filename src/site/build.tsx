@@ -204,7 +204,7 @@ export function buildSite({ resume, settings, theme, pdf }: SiteInput): SiteFile
     </dl>
   );
 
-  const Card = ({ project, to }: { project: ProjectPage; to: Link }) => {
+  const Card = ({ project, to, level: Title }: { project: ProjectPage; to: Link; level: 'h2' | 'h3' }) => {
     const [cover] = project.images;
     return (
       <li className="card" data-tags={project.tags.map(slug).join(' ')}>
@@ -212,7 +212,7 @@ export function buildSite({ resume, settings, theme, pdf }: SiteInput): SiteFile
           ? <img src={to(cover)} alt="" loading="lazy" />
           : <div className="cover" aria-hidden="true">{project.name.slice(0, 1)}</div>}
         <div className="card-text">
-          <h3><a href={to(project.path)}>{project.name}</a></h3>
+          <Title><a href={to(project.path)}>{project.name}</a></Title>
           {project.summary && <p>{project.summary}</p>}
           <Tags items={project.tags.slice(0, 4)} />
         </div>
@@ -294,7 +294,7 @@ export function buildSite({ resume, settings, theme, pdf }: SiteInput): SiteFile
         )}
         {projects.length > 0 && (
           <Section id="selected" title={t.selected} more={projects.length > 3 && <a href={to('projets.html')}>{t.allProjects}</a>}>
-            <ul className="cards">{featured.slice(0, 3).map((project) => <Card key={project.path} project={project} to={to} />)}</ul>
+            <ul className="cards">{featured.slice(0, 3).map((project) => <Card key={project.path} project={project} to={to} level="h3" />)}</ul>
           </Section>
         )}
         {hasCareer && work.length > 0 && (
@@ -395,7 +395,7 @@ export function buildSite({ resume, settings, theme, pdf }: SiteInput): SiteFile
               ))}
             </fieldset>
           )}
-          <ul className="cards">{projects.map((project) => <Card key={project.path} project={project} to={to} />)}</ul>
+          <ul className="cards">{projects.map((project) => <Card key={project.path} project={project} to={to} level="h2" />)}</ul>
         </>
       ),
       // Filtering needs no script: the checked choice hides the other cards.

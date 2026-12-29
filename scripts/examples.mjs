@@ -50,11 +50,13 @@ strong { font-size: 1.75rem; line-height: 1.2; }
 </style>
 </head>
 <body>
+<main>
 <h1>Cinq thèmes, cinq exemples de sites</h1>
 <p>Chaque site est créé par AutoCV à partir d'un parcours fictif.</p>
 <ul>
 ${cards.join('\n')}
 </ul>
+</main>
 </body>
 </html>
 `);

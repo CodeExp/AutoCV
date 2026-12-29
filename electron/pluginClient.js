@@ -2,7 +2,7 @@
 // described in src/plugins/api.ts, on top of messages exchanged with the application.
 (() => {
   const pending = new Map();
-  const listeners = { change: new Set(), export: new Set() };
+  const listeners = { change: new Set() };
   let lastId = 0;
 
   const call = (method, ...args) =>
@@ -14,7 +14,7 @@
 
   window.addEventListener('message', ({ source, data }) => {
     if (source !== window.parent || !data) return;
-    if (data.autocv === 'event') listeners[data.event]?.forEach((listener) => listener(data.detail));
+    if (data.autocv === 'event') listeners[data.event]?.forEach((listener) => listener());
     const request = data.autocv === 'result' && pending.get(data.id);
     if (!request) return;
     pending.delete(data.id);
