@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ArrivalHeading } from './ArrivalHeading';
 import { situations } from './situations';
 import type { CoachingState } from './state';
 import type { Update } from './useCoaching';
@@ -38,7 +39,7 @@ export function WorkLife({ state, update, today }: { state: CoachingState; updat
   };
   return (
     <section className="c-scene">
-      <h3>{situation.title}</h3>
+      <ArrivalHeading>{situation.title}</ArrivalHeading>
       <p>{situation.scene}</p>
       <div className="c-options" role="group" aria-label="Votre réaction">
         {situation.choices.map((item, index) => (

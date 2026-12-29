@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Resume } from '../../resume';
+import { ArrivalHeading } from './ArrivalHeading';
 import { answerText, drawSimulation, type Question, questionKinds, remindersFor, reread } from './questions';
 import {
   type CoachingState, type Criterion, criteria, type Draft, emptyDraft, newId, type Rating,
@@ -107,7 +108,7 @@ function Practice({ state, update, today, resume, session, setSession }: Props &
         <p className="c-muted">
           {session.simulation ? `Question ${session.index + 1} sur ${session.questions.length}` : questionKinds[question.kind]}
         </p>
-        <h3 className="c-question">{question.text}</h3>
+        <ArrivalHeading className="c-question">{question.text}</ArrivalHeading>
         <Timer />
         <details>
           <summary>Ce que l'on cherche à savoir</summary>
@@ -189,7 +190,7 @@ function Debrief({ state, session, setSession }: Props & { session: Session }) {
   const worst = Math.min(...totals.map((item) => item.total));
   return (
     <section>
-      <h3>Simulation terminée</h3>
+      <ArrivalHeading>Simulation terminée</ArrivalHeading>
       <p>Vous avez tenu cinq questions d'affilée. Voici ce que disent vos propres évaluations.</p>
       {best > 0 && <p><strong>Votre appui :</strong> « {totals.find((item) => item.total === best)!.label} ».</p>}
       {worst < best && <p><strong>À travailler en premier :</strong> « {totals.find((item) => item.total === worst)!.label} ».</p>}

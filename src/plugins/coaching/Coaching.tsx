@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { BuiltInPlugin, PluginScreen } from '../api';
 import './coaching.css';
 import { Interview, type Session } from './Interview';
@@ -22,6 +22,7 @@ const tabs: Record<Tab, string> = {
 const Screen: PluginScreen = ({ host, resume, targets }) => {
   const { state, update, loadFailed, saveFailed, announcement, clearAnnouncement } = useCoaching(host.storage);
   const [tab, setTab] = useState<Tab>('today');
+  const root = useRef<HTMLDivElement>(null);
   // Kept here so that looking at another tab does not interrupt a simulation.
   const [session, setSession] = useState<Session>();
   const questions = useMemo(() => buildQuestions(resume, targets), [resume, targets]);
@@ -37,6 +38,7 @@ const Screen: PluginScreen = ({ host, resume, targets }) => {
   const show = (next: Tab) => {
     setTab(next);
     clearAnnouncement();
+    root.current?.scrollIntoView();
   };
   const open = (mission: Mission) => {
     if (mission.view) host.openView({ name: mission.view });
@@ -45,7 +47,7 @@ const Screen: PluginScreen = ({ host, resume, targets }) => {
   const shared = { state, update, today };
 
   return (
-    <div className="coaching">
+    <div className="coaching" ref={root}>
       <header className="c-header">
         <div>
           <h2>{level.name}</h2>

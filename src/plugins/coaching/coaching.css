@@ -13,6 +13,7 @@
 .coaching h2, .coaching h3, .coaching h4, .coaching p { margin: 0; }
 .coaching h2 { font-size: 28px; line-height: 1.2; }
 .coaching h3 { margin-bottom: 8px; font-size: 18px; }
+.coaching h3:focus { outline: none; }
 .coaching h4 { font-size: 16px; }
 .coaching section > p { max-width: 68ch; margin-bottom: 12px; }
 .coaching ul, .coaching ol { margin: 0; padding: 0; list-style: none; }
