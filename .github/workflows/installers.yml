@@ -1,0 +1,84 @@
+# Builds the installers for Windows, macOS and Linux.
+# - Release published: the installers are attached to it, with the version of its tag.
+# - Pull request, or started by hand: the installers are only kept with the run, for testing.
+name: Installers
+
+on:
+  release:
+    types: [published]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installers-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: windows
+            runner: windows-latest
+            smoke: node scripts/smoke.mjs release/win-unpacked/AutoCV.exe
+          - system: macos
+            runner: macos-latest
+            smoke: node scripts/smoke.mjs release/mac-universal/AutoCV.app/Contents/MacOS/AutoCV
+          - system: linux
+            runner: ubuntu-latest
+            smoke: xvfb-run --auto-servernum node scripts/smoke.mjs release/linux-unpacked/autocv --no-sandbox
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Use the version of the release tag
+        if: github.event_name == 'release'
+        run: npm version --no-git-tag-version --allow-same-version "$TAG"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+      - run: npm test
+      - run: npm run package
+      - name: Start the packaged application
+        run: ${{ matrix.smoke }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer-${{ matrix.system }}
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.AppImage
+            release/*.deb
+          if-no-files-found: error
+          retention-days: 14
+
+  # Runs only when the three systems succeeded, so a release never gets part of the installers.
+  attach:
+    name: Attach to the release
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: installers
+          merge-multiple: true
+      - run: gh release upload "$TAG" installers/* --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}

@@ -1,0 +1,51 @@
+appId: io.github.codeexp.autocv
+copyright: Copyright © Alexandre Achain
+directories:
+  output: release
+# Everything the application needs is included by default, so a new folder read at
+# run time (themes, plugins...) is packaged without a change here.
+files:
+  - '**/*'
+  - '!{src,scripts,docs,release}'
+  - '!{index.html,tsconfig.json,vite.config.ts,electron-builder.yml}'
+extraResources:
+  - LICENSE
+# The workflow attaches the installers to the release, once all of them are built.
+publish: null
+
+toolsets:
+  # Its AppImage starts without installing FUSE 2, absent from recent distributions.
+  appimage: 1.0.3
+
+win:
+  target:
+    - target: nsis
+      arch: x64
+  artifactName: ${productName}-${version}-windows.${ext}
+nsis:
+  # Lets the user choose the folder. Installs for the current user, without administrator rights.
+  oneClick: false
+
+mac:
+  category: public.app-category.productivity
+  # One file for Apple silicon and Intel.
+  target:
+    - target: dmg
+      arch: universal
+  artifactName: ${productName}-${version}-macos.${ext}
+  # Ad-hoc signature: no paid certificate, but Apple silicon refuses to start an application without one.
+  identity: '-'
+  hardenedRuntime: false
+
+linux:
+  category: Office
+  # Links the open window to its launcher, for the taskbar icon.
+  syncDesktopName: true
+  synopsis: Create your CV and export it as HTML or PDF
+  maintainer: Alexandre Achain
+  target:
+    - target: AppImage
+      arch: x64
+    - target: deb
+      arch: x64
+  artifactName: ${productName}-${version}-linux.${ext}

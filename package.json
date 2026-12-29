@@ -1,8 +1,13 @@
 {
   "name": "autocv",
   "productName": "AutoCV",
+  "desktopName": "autocv.desktop",
   "version": "0.1.0",
   "private": true,
+  "description": "Create your CV and export it as HTML or PDF",
+  "homepage": "https://github.com/CodeExp/AutoCV",
+  "license": "AGPL-3.0-or-later",
+  "author": "Alexandre Achain",
   "type": "module",
   "main": "electron/main.cjs",
   "engines": {
@@ -12,7 +17,8 @@
     "start": "npm run build && electron .",
     "dev": "node scripts/dev.mjs",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "package": "npm run build && electron-builder"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -23,6 +29,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"

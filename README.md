@@ -23,6 +23,9 @@ The first start also downloads Electron, so it takes longer. "Charger l'exemple"
 | `npm start` | Build and open the application |
 | `npm run dev` | Open the application and update it as the code changes |
 | `npm test` | Run the tests |
+| `npm run package` | Create the installer for your system in `release/` |
+
+Publishing a release on GitHub creates the installers for Windows, macOS and Linux and attaches them to it.
 
 Planned features :
 - Record your route information in the application
