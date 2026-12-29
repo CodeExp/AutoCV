@@ -1,6 +1,6 @@
-const { mkdir, readFile, rename, writeFile } = require('node:fs/promises');
 const path = require('node:path');
 const { app, BrowserWindow, dialog, ipcMain, protocol, safeStorage, shell } = require('electron');
+const { readJson, writeJson } = require('../jsonFile.cjs');
 const { publishToFolder } = require('./folder.cjs');
 const { publishByFtp } = require('./ftp.cjs');
 const { publishByGit, readRepository } = require('./git.cjs');
@@ -18,19 +18,6 @@ const types = {
 const PREVIEW_POLICY = "default-src 'none'; img-src 'self' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'none'";
 
 const file = (name) => path.join(app.getPath('userData'), name);
-const readJson = async (name) => {
-  try {
-    return JSON.parse(await readFile(file(name), 'utf8'));
-  } catch {
-    return null;
-  }
-};
-/** Writes beside the file, then renames: a crash never leaves half a file. */
-async function writeJson(name, value) {
-  await mkdir(app.getPath('userData'), { recursive: true });
-  await writeFile(`${file(name)}.tmp`, JSON.stringify(value), { mode: 0o600 });
-  await rename(`${file(name)}.tmp`, file(name));
-}
 
 const SECRETS = 'site-secrets.json';
 /** False when the system has no protected storage: the password is then asked every time. */
@@ -50,8 +37,8 @@ function secretName(method, settings) {
   }
 }
 
-async function readSecret(name) {
-  const kept = name && canKeepSecrets() ? (await readJson(SECRETS))?.[name] : undefined;
+function readSecret(name) {
+  const kept = name && canKeepSecrets() ? readJson(file(SECRETS)).value?.[name] : undefined;
   if (!kept) return undefined;
   try {
     return safeStorage.decryptString(Buffer.from(kept, 'base64'));
@@ -60,11 +47,11 @@ async function readSecret(name) {
   }
 }
 
-async function writeSecret(name, value) {
-  const secrets = (await readJson(SECRETS)) ?? {};
+function writeSecret(name, value) {
+  const secrets = readJson(file(SECRETS)).value ?? {};
   if (value) secrets[name] = safeStorage.encryptString(value).toString('base64');
   else delete secrets[name];
-  await writeJson(SECRETS, secrets);
+  writeJson(file(SECRETS), secrets);
 }
 
 /** Only the application itself may call, never a page shown inside it. */
@@ -102,8 +89,8 @@ function registerPublishing() {
     });
   });
 
-  handle('site:load', () => readJson('site.json'));
-  handle('site:save', (_event, value) => writeJson('site.json', value));
+  handle('site:load', () => readJson(file('site.json')));
+  handle('site:save', (_event, value) => writeJson(file('site.json'), value));
 
   handle('site:preview', (event, files) => {
     preview = new Map(files.filter(({ path: name }) => isSafePath(name)).map(({ path: name, content }) => [name, content]));
@@ -120,12 +107,12 @@ function registerPublishing() {
     return canceled ? null : filePaths[0];
   });
 
-  handle('site:has-secret', async (_event, method, settings) => ({
-    kept: Boolean(await readSecret(secretName(method, settings))), canKeep: canKeepSecrets(),
+  handle('site:has-secret', (_event, method, settings) => ({
+    kept: Boolean(readSecret(secretName(method, settings))), canKeep: canKeepSecrets(),
   }));
-  handle('site:forget-secret', async (_event, method, settings) => {
+  handle('site:forget-secret', (_event, method, settings) => {
     const name = secretName(method, settings);
-    if (name) await writeSecret(name, '');
+    if (name) writeSecret(name, '');
   });
 
   handle('site:publish', async (event, method, settings, files, { password, keep, overwrite, createRepository }) => {
@@ -135,11 +122,18 @@ function registerPublishing() {
     try {
       const name = secretName(method, settings);
       const result = await methods[method](files, settings, {
-        password: password || (await readSecret(name)), overwrite, createRepository,
+        password: password || readSecret(name), overwrite, createRepository,
         onProgress: (progress) => { if (!event.sender.isDestroyed()) event.sender.send('site:progress', progress); },
       });
       // Kept only once the server has accepted it.
-      if (name && password && keep && canKeepSecrets()) await writeSecret(name, password).catch(() => {});
+      if (name && password && keep && canKeepSecrets()) {
+        try {
+          writeSecret(name, password);
+        } catch (error) {
+          // The site is online: a password to type again next time is not a failure.
+          console.error(error);
+        }
+      }
       return { ok: true, ...result };
     } catch (error) {
       if (!(error instanceof PublishError)) console.error(error);

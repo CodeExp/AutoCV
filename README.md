@@ -3,7 +3,12 @@ AutoCV
 
 Curriculum Vitae Generator adapted for Static Web Hosting & Recruiter Relationship Manager.
 
-The first version is a desktop application, with its interface in French: fill in a form, see your CV update as you type, then save it as an HTML page or a PDF. Your CV is stored on your computer only.
+AutoCV is a desktop application, with its interface in French. Your data stays on your computer.
+
+- **Career**: record your whole career once.
+- **Targets**: for each job ad or type of job, choose what to show, see which of your skills the ad names, and get a CV and a cover letter as PDF.
+- **Themes**: the same colours and fonts for the CV, the letter and the website. A theme is plain CSS, installed from a ZIP file.
+- **Plugins**: more screens, installed from a ZIP file. Each one runs isolated and only gets the access shown before installation.
 
 ## Getting started
 
@@ -16,7 +21,7 @@ npm install
 npm start
 ```
 
-The first start also downloads Electron, so it takes longer. "Charger l'exemple" fills the form with a fictional CV.
+The first start also downloads Electron, so it takes longer. "Charger l'exemple" loads a fictional career.
 
 | Command | Use |
 | --- | --- |
@@ -26,16 +31,15 @@ The first start also downloads Electron, so it takes longer. "Charger l'exemple"
 
 ## Planned features
 
-- Management of your design via an automatically adapted template in HTML and PDF format
-- Generate your CV from the career information selected for each version
-- Generate a new CV in PDF format for each new application
+- A website made from your career, with its publishing
 - Application management with record of documents sent and recruiters' contact details
-- Extensions to add connections to external services, social networks and other functionalities
+- Connections to external services and social networks
 
 ## Technologies
 
 - [ElectronJS](https://www.electronjs.org/)
 - [React](https://react.dev/)
+- [JSON Resume](https://jsonresume.org/), the format given to themes and plugins
 
 ## Contributing
 

@@ -43,7 +43,8 @@ export type Progress = { step: string } | { done: number; total: number; path: s
 
 /** Provided by electron/preload.cjs as `window.desktop.site`. */
 export interface SiteDesktop {
-  load(): Promise<unknown>;
+  /** `backup` is the path where an unreadable file was kept. */
+  load(): Promise<{ value: unknown; backup?: string }>;
   save(value: unknown): Promise<void>;
   /** Replaces what the preview frame shows. */
   preview(files: SiteFile[]): Promise<void>;

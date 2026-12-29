@@ -1,0 +1,19 @@
+{
+  "id": "sobre",
+  "name": "Sobre",
+  "version": "1.0.0",
+  "author": "AutoCV",
+  "description": "Une mise en page claire et classique, qui convient à tous les métiers.",
+  "tokens": {
+    "accent": "#0f5c63",
+    "accentInk": "#ffffff",
+    "ink": "#22292b",
+    "muted": "#566467",
+    "paper": "#ffffff",
+    "surface": "#e4e7e8",
+    "line": "#b9c6c8",
+    "fontHeading": "Inter, Arial, sans-serif",
+    "fontBody": "Inter, Arial, sans-serif",
+    "radius": "6px"
+  }
+}
