@@ -13,13 +13,6 @@ export interface PluginTarget {
   description: string;
 }
 
-export interface ExportEvent {
-  document: 'cv' | 'letter';
-  format: 'pdf' | 'html';
-  /** Absent when the whole career was exported. */
-  targetId?: string;
-}
-
 export type View = { name: 'career' } | { name: 'targets'; targetId?: string } | { name: 'themes' };
 
 /**
@@ -36,9 +29,8 @@ export interface PluginHost {
   getResume(): Promise<Resume>;
   /** Needs "targets:read". */
   getTargets(): Promise<PluginTarget[]>;
-  /** "change": the career or the targets changed. Returns a function that stops listening. */
+  /** "change": the career or the targets changed while the plugin's screen is open. Returns a function that stops listening. */
   on(event: 'change', listener: () => void): () => void;
-  on(event: 'export', listener: (event: ExportEvent) => void): () => void;
   openView(view: View): void;
 }
 

@@ -4,7 +4,7 @@ import { CareerForm } from './CareerForm';
 import { cvPage, type DocumentPage, fileName, letterPage, pageHtml } from './document';
 import { Select } from './fields';
 import { readFirstVersion } from './firstVersion';
-import type { ExportEvent, InstalledPlugin, View } from './plugins/api';
+import type { InstalledPlugin, View } from './plugins/api';
 import { createHost, PluginEvents, toPluginTarget } from './plugins/host';
 import { builtInPlugins } from './plugins/index';
 import { PluginFrame } from './plugins/PluginFrame';
@@ -128,15 +128,11 @@ function Main({ workspace: initial, themes: initialThemes, plugins: initialPlugi
 
   const exportAs = async (format: 'html' | 'pdf') => {
     setStatus('');
-    const event: ExportEvent = {
-      document: isLetter ? 'letter' : 'cv', format, targetId: screen === 'targets' ? target.id : undefined,
-    };
     const suffix = screen === 'targets' ? [target.title, target.company] : [];
     try {
       const path = await window.desktop.exportFile(format, fileName(page.title, ...suffix), pageHtml(page));
       if (!path) return;
       setStatus(`${isLetter ? 'Lettre enregistrée' : 'CV enregistré'} : ${path}`);
-      events.exported(event);
     } catch {
       setStatus("L'export a échoué. Si un fichier du même nom est ouvert, fermez-le ou choisissez un autre dossier.");
     }

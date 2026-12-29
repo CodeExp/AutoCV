@@ -1,22 +1,17 @@
 import type { Career, Target } from '../career';
 import { toResume } from '../resume';
-import type { ExportEvent, Permission, PluginHost, PluginTarget, View } from './api';
+import type { Permission, PluginHost, PluginTarget, View } from './api';
 
-type Events = { change: () => void; export: (event: ExportEvent) => void };
-
-/** Tells the open plugins what happens in the application. */
+/** Tells the open plugin that the career or the targets changed. */
 export class PluginEvents {
-  private listeners: { [E in keyof Events]: Set<Events[E]> } = { change: new Set(), export: new Set() };
+  private listeners = new Set<() => void>();
 
-  on<E extends keyof Events>(event: E, listener: Events[E]): () => void {
-    this.listeners[event].add(listener);
-    return () => void this.listeners[event].delete(listener);
+  on(listener: () => void): () => void {
+    this.listeners.add(listener);
+    return () => void this.listeners.delete(listener);
   }
   changed() {
-    this.listeners.change.forEach((listener) => listener());
-  }
-  exported(event: ExportEvent) {
-    this.listeners.export.forEach((listener) => listener(event));
+    this.listeners.forEach((listener) => listener());
   }
 }
 
@@ -47,7 +42,7 @@ export function createHost({ dataKey, permissions, events, read, openView }: {
       check('targets:read');
       return read().targets.map(toPluginTarget);
     },
-    on: (event: keyof Events, listener: Events[keyof Events]) => events.on(event, listener as () => void),
+    on: (_event, listener) => events.on(listener),
     openView,
   };
 }

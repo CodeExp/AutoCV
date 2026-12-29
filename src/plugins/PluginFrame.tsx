@@ -36,13 +36,10 @@ export function PluginFrame({ plugin, host }: { plugin: InstalledPlugin; host: P
       }
     };
     window.addEventListener('message', receive);
-    const stops = [
-      host.on('change', () => send({ autocv: 'event', event: 'change' })),
-      host.on('export', (detail) => send({ autocv: 'event', event: 'export', detail })),
-    ];
+    const stop = host.on('change', () => send({ autocv: 'event', event: 'change' }));
     return () => {
       window.removeEventListener('message', receive);
-      stops.forEach((stop) => stop());
+      stop();
     };
   }, [host]);
 
