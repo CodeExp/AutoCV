@@ -1,7 +1,7 @@
 AutoCV
 ======
 
-Curiculum Vitae Generator adapted for Static Web Hosting & Recruiter Relationship Manager.
+Curriculum Vitae Generator adapted for Static Web Hosting & Recruiter Relationship Manager.
 
 The first version is a desktop application, with its interface in French: fill in a form, see your CV update as you type, then save it as an HTML page or a PDF. Your CV is stored on your computer only.
 
@@ -24,17 +24,38 @@ The first start also downloads Electron, so it takes longer. "Charger l'exemple"
 | `npm run dev` | Open the application and update it as the code changes |
 | `npm test` | Run the tests |
 
-Planned features :
-- Record your route information in the application
+## Planned features
+
 - Management of your design via an automatically adapted template in HTML and PDF format
 - Generate your CV from the career information selected for each version
 - Generate a new CV in PDF format for each new application
 - Application management with record of documents sent and recruiters' contact details
 - Extensions to add connections to external services, social networks and other functionalities
 
-Technologies :
+## Technologies
+
 - [ElectronJS](https://www.electronjs.org/)
 - [React](https://react.dev/)
+
+## Contributing
+
+Ideas, feedback and documentation improvements are welcome.
+
+### Share an idea or report a problem
+
+- Look through the [existing issues](https://github.com/CodeExp/AutoCV/issues) first, then [open a new one](https://github.com/CodeExp/AutoCV/issues/new) if yours is not there.
+- For a feature, describe what you want to do and why, for example "I want to send a different CV to each recruiter".
+- For open questions, use [Discussions](https://github.com/CodeExp/AutoCV/discussions).
+- Issues are public: do not include personal details from a real CV.
+
+### Propose a change
+
+1. For anything larger than a small fix, open an issue first so that the approach can be agreed on.
+2. [Fork the repository](https://github.com/CodeExp/AutoCV/fork) and create a branch from `master`.
+3. Make your change, keeping each pull request to one subject.
+4. Open a pull request against `master` that explains what changes and why, with a link to the related issue if there is one.
+
+Before you open it, check that `npm test` and `npm run build` pass.
 
 ## License
 
