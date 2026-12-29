@@ -1,0 +1,15 @@
+/* The coloured band of the website, and the dates on the right. */
+header { padding: 22px 26px; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); }
+.label { color: inherit; font-weight: 600; }
+h2 { padding: 0; border: 0; font-size: 18px; }
+section { padding-top: 14px; border-top: 1px solid var(--line); }
+header + section { padding-top: 0; border-top: 0; }
+article { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; }
+article > * { grid-column: 1 / -1; }
+article > h3 { grid-column: 1; }
+article > .dates { grid-column: 2; grid-row: 1; font-size: .93em; line-height: 1.6; }
+@media print {
+  header { padding: 14pt 16pt; }
+  section { padding-top: 9pt; }
+  h2 { font-size: 13pt; }
+}

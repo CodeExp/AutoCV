@@ -1,0 +1,15 @@
+/* A flat colour behind a very large name, and thick black rules. Yellow is never used for text. */
+header { padding: 26px 28px 22px; background: var(--accent); color: var(--accent-ink); }
+h1 { font-size: 64px; font-weight: 800; line-height: .92; letter-spacing: -.03em; }
+.label { margin-top: 14px; color: inherit; font-size: 20px; font-weight: 700; }
+a, header a { text-decoration-color: currentColor; }
+section { padding-top: 8px; border-top: 5px solid var(--line); }
+h2 { padding: 0; border: 0; color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.dates { color: var(--ink); font-weight: 700; }
+@media print {
+  header { padding: 18pt 18pt 14pt; }
+  h1 { font-size: 44pt; }
+  .label { font-size: 14pt; }
+  section { padding-top: 5pt; border-top-width: 3pt; }
+  h2 { font-size: 15pt; }
+}

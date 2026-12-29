@@ -1,0 +1,38 @@
+/* Night: light text, one warm colour, projects given the most room. */
+:root { color-scheme: dark; }
+body { --page: 74rem; }
+h1 { font-weight: 700; letter-spacing: -.02em; }
+.site-header { padding-block: 1.75rem; }
+.hero { padding: clamp(3rem, 11vw, 8rem) 0; }
+.hero h1 { font-size: clamp(2.75rem, 9vw, 6rem); line-height: 1; }
+.hero .label { color: var(--accent); }
+.section { border-top: 0; padding: 3rem 0; }
+.section h2 { font-size: 2rem; }
+.lead { font-size: clamp(1.25rem, 2.6vw, 1.625rem); line-height: 1.45; }
+.lead p { max-width: 48ch; }
+.step { padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.step h3 { font-size: 1.375rem; }
+.step .dates { color: var(--accent); }
+.tags li { border-color: transparent; background: var(--line); }
+.card { border: 0; }
+.card img, .cover { transition: transform .4s; }
+.card:hover :is(img, .cover) { transform: scale(1.03); }
+.card-text { position: relative; background: var(--surface); flex: 1; }
+.cover { background: linear-gradient(160deg, var(--line), var(--surface)); color: var(--accent); font-size: 7rem; }
+.services-list li { padding: 1.75rem; border-radius: var(--radius); background: var(--surface); }
+.services-list { gap: 1.25rem; }
+.closing { border-top: 0; margin-top: 2rem; padding: clamp(2rem, 6vw, 4rem); border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); }
+.closing .button { border-color: var(--accent-ink); background: var(--accent-ink); color: var(--accent); }
+.closing :focus-visible { outline-color: currentColor; }
+.contact input, .contact textarea { background: var(--surface); }
+
+@media (min-width: 56rem) {
+  .cards { grid-template-columns: repeat(6, 1fr); }
+  .card { grid-column: span 2; }
+  .home .card:first-child:not(:only-child) { grid-column: span 6; flex-direction: row; }
+  .home .card:first-child:not(:only-child) :is(img, .cover) { width: 58%; }
+  .home .card:first-child:not(:only-child) .card-text { align-content: center; padding: 2.5rem; }
+  .home .card:first-child:not(:only-child) h3 { font-size: 2rem; }
+  .home .card:not(:first-child) { grid-column: span 3; }
+}
+@media (prefers-reduced-motion: reduce) { .card img, .cover { transition: none; } }
