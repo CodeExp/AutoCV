@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { type Resume, webUrl as safeUrl } from '../resume';
 import { type Theme, tokenCss } from '../theme';
-import { withAccent } from './accent';
+import { accentText, withAccent } from './accent';
 import baseCss from './base.css?raw';
 import { labelsFor } from './labels';
 import { newProjectDetails, type ProjectDetails, type SiteSettings } from './settings';
@@ -588,7 +588,7 @@ export function buildSite({ resume, settings, theme, pdf }: SiteInput): SiteFile
   }
 
   const tokens = withAccent(theme.tokens, settings.accent);
-  const css = [tokenCss(tokens), theme.fonts, baseCss, theme.site].join('\n');
+  const css = [tokenCss(tokens), `:root {--accent-text: ${accentText(tokens)}}`, theme.fonts, baseCss, theme.site].join('\n');
   const rendered = pages.map(render);
   const listed = rendered.filter((page) => page.listed).map((page) => (page.path === 'index.html' ? '' : page.path));
   return [

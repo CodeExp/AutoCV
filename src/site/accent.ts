@@ -17,6 +17,12 @@ export function contrast(a: string, b: string): number {
 /** Applies the user's own colour, with text on top of it that stays readable. */
 export function withAccent(tokens: ThemeTokens, accent: string): ThemeTokens {
   if (!/^#[0-9a-f]{6}$/i.test(accent)) return tokens;
-  const accentInk = contrast(accent, '#ffffff') >= contrast(accent, '#111111') ? '#ffffff' : '#111111';
+  const accentInk = contrast(accent, '#ffffff') >= contrast(accent, '#000000') ? '#ffffff' : '#000000';
   return { ...tokens, accent, accentInk };
+}
+
+/** The accent as a text colour, or the ink when it would be too pale to read on the page. */
+export function accentText({ accent, ink, paper, surface }: ThemeTokens): string {
+  const isHex = [accent, paper, surface].every((color) => /^#[0-9a-f]{6}$/i.test(color));
+  return isHex && [paper, surface].every((color) => contrast(accent, color) >= 4.5) ? accent : ink;
 }
