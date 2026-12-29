@@ -6,7 +6,7 @@ directories:
 # run time (themes, plugins...) is packaged without a change here.
 files:
   - '**/*'
-  - '!{src,scripts,docs,release}'
+  - '!{src,scripts,tests,docs,release}'
   - '!{index.html,tsconfig.json,vite.config.ts,electron-builder.yml}'
 extraResources:
   - LICENSE
