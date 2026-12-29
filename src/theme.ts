@@ -28,7 +28,7 @@ export interface Theme {
   author: string;
   description: string;
   tokens: ThemeTokens;
-  /** Tokens that change on paper, for example to print a dark theme on white. */
+  /** Tokens that change in the CV and the letter, which are always on white: a dark theme needs a dark ink there. */
   printTokens: Partial<ThemeTokens>;
   /** Contents of fonts.css, cv.css and site.css. Empty when the file is absent. */
   fonts: string;

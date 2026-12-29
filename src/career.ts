@@ -117,6 +117,8 @@ export interface Workspace {
   targets: Target[];
   /** Default theme id. */
   theme: string;
+  /** Data keys of the plugins turned off (see plugins/host.ts). */
+  disabledPlugins: string[];
 }
 
 export const DEFAULT_THEME = 'sobre';
@@ -156,7 +158,7 @@ export const emptyCareer = (): Career => ({
 });
 
 export const emptyWorkspace = (): Workspace => ({
-  formatVersion: 1, career: emptyCareer(), targets: [], theme: DEFAULT_THEME,
+  formatVersion: 1, career: emptyCareer(), targets: [], theme: DEFAULT_THEME, disabledPlugins: [],
 });
 
 /** Name of a target in lists and file names. */
@@ -207,13 +209,16 @@ function read<T extends object>(base: T, value: unknown): T {
 const readList = <T extends { id: string }>(value: unknown, base: () => T): T[] =>
   Array.isArray(value) ? value.map((item) => read(base(), item)) : [];
 
+const readTexts = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((text) => typeof text === 'string') : [];
+
 function readTarget(value: unknown): Target {
   const source = asSource(value);
   const target = read(create.targets(), value);
   return {
     ...target,
     kind: source.kind === 'search' ? 'search' : 'ad',
-    hidden: Array.isArray(source.hidden) ? source.hidden.filter((id): id is string => typeof id === 'string') : [],
+    hidden: readTexts(source.hidden),
     letter: read(target.letter, source.letter),
   };
 }
@@ -241,5 +246,6 @@ export function readWorkspace(value: unknown): Workspace {
     },
     targets: Array.isArray(source.targets) ? source.targets.map(readTarget) : [],
     theme: typeof source.theme === 'string' && source.theme ? source.theme : DEFAULT_THEME,
+    disabledPlugins: readTexts(source.disabledPlugins),
   };
 }

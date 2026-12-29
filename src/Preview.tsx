@@ -1,24 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Cv } from './cv';
-import { cvTitle, renderCvBody, renderCvHtml } from './exportCv';
+import { type DocumentPage, pageHtml } from './document';
 
-export function Preview({ cv }: { cv: Cv }) {
+export function Preview({ page, title }: { page: DocumentPage; title: string }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
-  // The page is loaded once; later edits only replace its body, which keeps the scroll position.
-  const [initialHtml] = useState(() => renderCvHtml(cv));
+  // The page is loaded once; later edits only replace its content, which keeps the scroll position.
+  const [initialHtml] = useState(() => pageHtml(page));
   const [loads, setLoads] = useState(0);
 
   useEffect(() => {
-    const page = frameRef.current?.contentDocument;
-    if (!loads || !page) return;
-    page.title = cvTitle(cv);
-    page.body.innerHTML = renderCvBody(cv);
-  }, [cv, loads]);
+    const target = frameRef.current?.contentDocument;
+    if (!loads || !target) return;
+    target.title = page.title;
+    const style = target.querySelector('style');
+    if (style && style.textContent !== page.style) style.textContent = page.style;
+    if (target.body.innerHTML !== page.body) target.body.innerHTML = page.body;
+  }, [page.title, page.style, page.body, loads]);
 
   return (
     <iframe
       ref={frameRef}
-      title="Aperçu du CV"
+      title={title}
       // No allow-scripts: nothing typed in the form can run code.
       sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
       srcDoc={initialHtml}
