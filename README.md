@@ -9,6 +9,7 @@ AutoCV is a desktop application, with its interface in French. Your data stays o
 - **Targets**: for each job ad or type of job, choose what to show, see which of your skills the ad names, and get a CV and a cover letter as PDF.
 - **Themes**: the same colours and fonts for the CV, the letter and the website. A theme is plain CSS, installed from a ZIP file.
 - **Plugins**: more screens, installed from a ZIP file. Each one runs isolated and only gets the access shown before installation.
+- **Coaching** (included plugin): a job search journey with missions and badges, interview practice and first weeks at work.
 
 ## Getting started
 
