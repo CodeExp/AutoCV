@@ -1,0 +1,14 @@
+/* Rounded shapes on a soft green. */
+header { padding: 26px 30px; border-radius: var(--radius); background: var(--paper); }
+h1 { color: var(--accent); font-size: 40px; font-weight: 600; }
+.label { color: var(--ink); }
+h2 { padding: 0; border: 0; font-size: 21px; font-weight: 600; }
+article { padding-left: 16px; border-left: 3px solid var(--line); }
+h3 { font-family: var(--font-body); }
+.skills .pair, .languages .pair { padding-left: 16px; }
+.summary .text, .interests .text { padding-left: 16px; }
+@media print {
+  header { padding: 15pt 18pt; border-radius: 14pt; }
+  h1 { font-size: 27pt; }
+  h2 { font-size: 14.5pt; }
+}

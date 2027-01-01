@@ -1,0 +1,15 @@
+/* The night of the website is kept for the header only, so that the rest prints on white. */
+header { padding: 28px 28px 24px; border-radius: var(--radius); background: #14162b; color: #f1eefb; }
+h1 { font-size: 44px; line-height: 1; }
+.label { margin-top: 8px; color: #ffb86b; font-weight: 600; }
+header a { text-decoration-color: #6d71a0; }
+h2 { padding: 0; border: 0; font-size: 19px; }
+article { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; }
+article > * { grid-column: 1 / -1; }
+article > h3 { grid-column: 1; }
+article > .dates { grid-column: 2; grid-row: 1; line-height: 1.6; }
+@media print {
+  header { padding: 17pt 18pt 15pt; }
+  h1 { font-size: 30pt; }
+  h2 { font-size: 13.5pt; }
+}
