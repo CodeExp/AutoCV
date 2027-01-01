@@ -62,3 +62,9 @@ Ideas, feedback and documentation improvements are welcome.
 4. Open a pull request against `master` that explains what changes and why, with a link to the related issue if there is one.
 
 Before opening the pull request, run `npm test` and `npm run build`, which also checks the types.
+
+## License
+
+Copyright (C) 2014-2026 Alexandre Achain
+
+AutoCV is free software, licensed under the [GNU Affero General Public License](LICENSE), version 3 or, at your option, any later version (`AGPL-3.0-or-later`). If you distribute a modified version, or let people use one over a network, you must make its source code available to them under the same license.
