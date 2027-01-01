@@ -56,7 +56,7 @@ legend { padding: 0 6px; color: var(--muted); font-size: 14px; }
 .field { min-width: 0; }
 .wide { grid-column: 1 / -1; }
 label { display: block; margin-bottom: 3px; font-size: 14px; font-weight: 600; }
-input:not([type=checkbox]), textarea, select { display: block; width: 100%; padding: 8px 10px; border: 1px solid #84979a; border-radius: 6px; background: #fff; }
+input:not([type=checkbox], [type=radio]), textarea, select { display: block; width: 100%; padding: 8px 10px; border: 1px solid #84979a; border-radius: 6px; background: #fff; }
 textarea { resize: vertical; }
 ::placeholder { color: #6b777a; opacity: 1; }
 .item-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -94,3 +94,14 @@ iframe { flex: 1; width: 100%; border: 0; }
 @media (max-width: 480px) {
   .fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Website */
+.fields .select { margin: 0; }
+.theme-choice { display: grid; gap: 4px; }
+.check > span > .hint { display: block; }
+.theme-choice .check { align-items: center; }
+.swatch { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border: 3px solid; border-radius: 6px; font-weight: 700; }
+.color-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.color-choice input { width: 56px; height: 40px; padding: 4px; }
+form > button.primary { margin-bottom: 8px; }
+.site-preview { margin-top: 12px; background: #fff; }

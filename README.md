@@ -8,6 +8,7 @@ AutoCV is a desktop application, with its interface in French. Your data stays o
 - **Career**: record your whole career once.
 - **Targets**: for each job ad or type of job, choose what to show, see which of your skills the ad names, and get a CV and a cover letter as PDF.
 - **Themes**: the same colours and fonts for the CV, the letter and the website. A theme is plain CSS, installed from a ZIP file.
+- **Website**: a small static site made from your career, with your projects and a contact page. AutoCV sends it to your web host by FTP, to a git repository (GitHub, GitLab or Codeberg Pages), or to a folder.
 - **Plugins**: more screens, installed from a ZIP file. Each one runs isolated and only gets the access shown before installation.
 - **Coaching** (included plugin): a job search journey with missions and badges, interview practice and first weeks at work.
 
@@ -29,11 +30,11 @@ The first start also downloads Electron, so it takes longer. "Charger l'exemple"
 | `npm start` | Build and open the application |
 | `npm run dev` | Open the application and update it as the code changes |
 | `npm test` | Run the tests |
+| `npm run examples` | Build an example website for each theme in `examples-dist/` |
 | `npm run build` | Check the types and build the interface |
 
 ## Planned features
 
-- A website made from your career, with its publishing
 - Application management with record of documents sent and recruiters' contact details
 - Connections to external services and social networks
 

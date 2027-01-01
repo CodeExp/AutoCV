@@ -12,11 +12,12 @@ import { PluginsView } from './plugins/PluginsView';
 import { Preview } from './Preview';
 import { toResume } from './resume';
 import { sampleCareer, sampleTarget } from './sample';
+import { SiteScreen } from './site/SiteScreen';
 import { TargetEditor, type TargetTab } from './TargetEditor';
 import type { Theme } from './theme';
 import { ThemesView } from './ThemesView';
 
-/** "career", "targets", "themes", "plugins", or the data key of a plugin. */
+/** "career", "targets", "site", "themes", "plugins", or the data key of a plugin. */
 type Screen = string;
 
 interface Loaded { workspace: Workspace; themes: Theme[]; plugins: InstalledPlugin[]; notice: string }
@@ -143,7 +144,7 @@ function Main({ workspace: initial, themes: initialThemes, plugins: initialPlugi
     ...plugins.map((plugin) => ({ key: `installed-${plugin.id}`, name: plugin.name })),
   ].filter(({ key }) => !disabledPlugins.includes(key));
   const screens = [
-    { key: 'career', name: 'Carrière' }, { key: 'targets', name: 'Ciblages' }, { key: 'themes', name: 'Thèmes' },
+    { key: 'career', name: 'Carrière' }, { key: 'targets', name: 'Ciblages' }, { key: 'site', name: 'Site' }, { key: 'themes', name: 'Thèmes' },
     ...pluginEntries, { key: 'plugins', name: 'Extensions' },
   ];
   const builtIn = builtInPlugins.find((plugin) => `built-in-${plugin.id}` === screen);
@@ -233,6 +234,7 @@ function Main({ workspace: initial, themes: initialThemes, plugins: initialPlugi
           )}
         </main>
       )}
+      {screen === 'site' && <SiteScreen career={career} targets={targets} themes={themes} />}
       {screen === 'themes' && (
         <main className="scroll">
           <ThemesView

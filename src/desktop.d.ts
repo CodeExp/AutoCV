@@ -1,4 +1,5 @@
 import type { InstalledPlugin } from './plugins/api';
+import type { SiteDesktop } from './site/desktop';
 import type { Theme } from './theme';
 
 type PackageKinds = { theme: Theme; plugin: InstalledPlugin };
@@ -20,6 +21,7 @@ declare global {
       removePackage(kind: keyof PackageKinds, id: string): Promise<void>;
       loadPluginData(key: string): Promise<unknown>;
       savePluginData(key: string, value: unknown): Promise<void>;
+      site: SiteDesktop;
     };
   }
 }

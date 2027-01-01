@@ -5,6 +5,7 @@ const { pathToFileURL } = require('node:url');
 const { app, BrowserWindow, dialog, ipcMain, net, protocol, shell } = require('electron');
 const { readJson, writeJson } = require('./jsonFile.cjs');
 const packages = require('./packages.cjs');
+const { registerPublishing, siteScheme } = require('./publish/index.cjs');
 
 const devUrl = process.env.AUTOCV_DEV_URL;
 const PLUGIN_SCHEME = 'autocv-plugin';
@@ -14,6 +15,7 @@ const folderOf = (kind) => inUserData(kind === 'theme' ? 'themes' : 'plugins');
 
 protocol.registerSchemesAsPrivileged([
   { scheme: PLUGIN_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } },
+  siteScheme,
 ]);
 
 function createWindow() {
@@ -34,9 +36,8 @@ function createWindow() {
   window.webContents.on('will-navigate', (event) => event.preventDefault());
   // A plugin that could load another address in its frame would send data there despite its limits.
   window.webContents.on('will-frame-navigate', (event) => {
-    if (!event.isMainFrame && !event.url.startsWith(`${PLUGIN_SCHEME}:`) && event.url !== 'about:srcdoc') {
-      event.preventDefault();
-    }
+    const allowed = [`${PLUGIN_SCHEME}:`, `${siteScheme.scheme}:`].some((scheme) => event.url.startsWith(scheme));
+    if (!event.isMainFrame && !allowed && event.url !== 'about:srcdoc') event.preventDefault();
   });
 
   if (devUrl) window.loadURL(devUrl);
@@ -216,6 +217,7 @@ async function servePlugin(request) {
 
 app.whenReady().then(() => {
   protocol.handle(PLUGIN_SCHEME, servePlugin);
+  registerPublishing();
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();

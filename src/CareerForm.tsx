@@ -1,6 +1,7 @@
 import { type ReactNode, useState } from 'react';
 import { type Basics, type Career, create } from './career';
 import { DateField, Field, ItemsField } from './fields';
+import { ImageField } from './ImageField';
 
 type ListKey = 'work' | 'education' | 'skills' | 'projects' | 'certificates' | 'volunteer'
   | 'awards' | 'publications' | 'languages' | 'customSections';
@@ -44,57 +45,13 @@ function List<T extends { id: string }>({ itemName, addLabel, items, create: cre
 }
 
 /** Sections that few people need stay folded until they hold something. */
-function Section({ title, folded, children }: { title: string; folded?: boolean; children: ReactNode }) {
+export function Section({ title, folded, children }: { title: string; folded?: boolean; children: ReactNode }) {
   const [open, setOpen] = useState(!folded);
   return (
     <details open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary><h2>{title}</h2></summary>
       {children}
     </details>
-  );
-}
-
-/** Reads a picture, reduced to what a web page needs, as a data URL. */
-async function readImage(file: File): Promise<string> {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/webp', 0.85);
-}
-
-function ImageField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
-  const [error, setError] = useState('');
-  return (
-    <div className="field wide">
-      <label>
-        Image pour le site
-        <input
-          type="file"
-          accept="image/*"
-          onChange={async (event) => {
-            const file = event.target.files?.[0];
-            event.target.value = '';
-            if (!file) return;
-            try {
-              onChange(await readImage(file));
-              setError('');
-            } catch {
-              setError("Cette image n'a pas pu être lue. Essayez un fichier JPEG ou PNG.");
-            }
-          }}
-        />
-      </label>
-      {error && <p className="hint error" role="alert">{error}</p>}
-      {value && (
-        <div className="thumbnail">
-          <img src={value} alt="Image du projet" />
-          <button type="button" onClick={() => onChange('')}>Retirer l'image</button>
-        </div>
-      )}
-    </div>
   );
 }
 
@@ -203,7 +160,7 @@ export function CareerForm({ career, onChange }: { career: Career; onChange: (ca
               <DateField label="Fin" value={item.endDate} onChange={(endDate) => set({ endDate })} />
               <Field label="Présentation" rows={3} value={item.summary} onChange={(summary) => set({ summary })} />
               <ItemsField label="Mots-clés" wide separator="," hint="Séparés par des virgules." items={item.keywords} onChange={(keywords) => set({ keywords })} />
-              <ImageField value={item.image} onChange={(image) => set({ image })} />
+              <ImageField label="Image pour le site" alt="Image du projet" value={item.image} onChange={(image) => set({ image })} />
             </>
           )}
         </List>
