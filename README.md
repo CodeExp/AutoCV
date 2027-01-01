@@ -29,6 +29,7 @@ The first start also downloads Electron, so it takes longer. "Charger l'exemple"
 | `npm start` | Build and open the application |
 | `npm run dev` | Open the application and update it as the code changes |
 | `npm test` | Run the tests |
+| `npm run build` | Check the types and build the interface |
 
 ## Planned features
 
@@ -60,7 +61,7 @@ Ideas, feedback and documentation improvements are welcome.
 3. Make your change, keeping each pull request to one subject.
 4. Open a pull request against `master` that explains what changes and why, with a link to the related issue if there is one.
 
-Before you open it, check that `npm test` and `npm run build` pass.
+Before opening the pull request, run `npm test` and `npm run build`, which also checks the types.
 
 ## License
 
