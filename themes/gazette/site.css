@@ -1,0 +1,49 @@
+/* A newspaper: centred masthead, hairlines, text in columns. */
+body { --page: 66rem; font-size: 1.1875rem; line-height: 1.55; }
+h1, h2, h3 { font-weight: 600; }
+a { text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+.site-header { flex-direction: column; align-items: center; gap: .75rem; padding-bottom: 0; }
+.brand { font-size: clamp(1.75rem, 5vw, 2.75rem); font-weight: 600; line-height: 1.1; text-align: center; }
+.site-header nav { width: 100%; border-top: 1px solid var(--ink); border-bottom: 4px double var(--ink); }
+.site-header ul { justify-content: center; gap: 0 2rem; }
+.site-header nav a { font-style: italic; }
+/* The masthead already carries the name: on the home page, the job becomes the headline. */
+.home .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hero { padding: 3rem 0; }
+.hero:not(.with-photo) { text-align: center; }
+.hero:not(.with-photo) p { margin-inline: auto; }
+.hero:not(.with-photo) :is(.actions, .facts) { justify-content: center; }
+.hero .label { margin-top: 0; font: 600 clamp(2.25rem, 7vw, 4.25rem)/1.05 var(--font-heading); text-wrap: balance; max-width: 18ch; }
+.hero .tagline { font-size: 1.5rem; font-style: italic; line-height: 1.4; }
+.photo { filter: grayscale(1); }
+.page-title { text-align: center; }
+.page-title p { margin-inline: auto; }
+
+.section { border-top: 1px solid var(--ink); }
+.section h2 { font-size: 1.75rem; }
+.step h3 { font-size: 1.375rem; }
+.step .place { font-style: italic; }
+.lead { font-size: 1.25rem; }
+.lead > p:first-child::first-letter { float: left; margin: .06em .1em 0 0; color: var(--accent-text); font-size: 3.4em; font-weight: 600; line-height: .8; }
+.tags { gap: 0; }
+.tags li { padding: 0; border: 0; font-size: inherit; }
+.tags li:not(:last-child)::after { content: ",\00a0"; }
+.card { border: 0; border-top: 1px solid var(--ink); background: none; }
+.card-text { padding: 1rem 0 0; }
+.card img, .cover { margin-top: 1rem; }
+.card :is(h2, h3) { font-size: 1.5rem; }
+.card:hover :is(h2, h3) a { text-decoration-thickness: 2px; }
+.cover { background: var(--surface); color: var(--accent-text); border: 1px solid var(--line); font-weight: 400; font-style: italic; font-size: 6rem; }
+.closing { border-top: 4px double var(--ink); text-align: center; }
+.closing p { margin-inline: auto; }
+.site-footer { border-top-color: var(--ink); }
+
+@media (min-width: 52rem) {
+  .about .section-body { columns: 2; column-gap: 3rem; column-rule: 1px solid var(--line); }
+  .about .section-body p { max-width: none; }
+  .services-list { gap: 0; }
+  .services-list li { padding: 0 1.75rem; }
+  .services-list li:first-child { padding-left: 0; }
+  .services-list li + li { border-left: 1px solid var(--line); }
+}

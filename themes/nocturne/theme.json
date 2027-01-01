@@ -1,0 +1,28 @@
+{
+  "id": "nocturne",
+  "name": "Nocturne",
+  "version": "1.0.0",
+  "author": "AutoCV",
+  "description": "Un fond nuit et des projets en grand, pour le numérique, le jeu et l'image.",
+  "tokens": {
+    "accent": "#ffb86b",
+    "accentInk": "#14162b",
+    "ink": "#f1eefb",
+    "muted": "#b4b1cf",
+    "paper": "#14162b",
+    "surface": "#20233f",
+    "line": "#3b3f63",
+    "fontHeading": "\"Familjen Grotesk\", system-ui, \"Segoe UI\", sans-serif",
+    "fontBody": "\"Familjen Grotesk\", system-ui, \"Segoe UI\", sans-serif",
+    "radius": "10px"
+  },
+  "printTokens": {
+    "accent": "#8a4a00",
+    "accentInk": "#ffffff",
+    "ink": "#14162b",
+    "muted": "#55587a",
+    "paper": "#ffffff",
+    "surface": "#f3f2fa",
+    "line": "#d4d3e4"
+  }
+}

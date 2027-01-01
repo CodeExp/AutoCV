@@ -1,0 +1,19 @@
+{
+  "id": "gazette",
+  "name": "Gazette",
+  "version": "1.0.0",
+  "author": "AutoCV",
+  "description": "Une mise en page de journal, pour celles et ceux dont le métier passe par l'écrit.",
+  "tokens": {
+    "accent": "#8f1d2c",
+    "accentInk": "#ffffff",
+    "ink": "#1d1b1a",
+    "muted": "#625c59",
+    "paper": "#fbfbf9",
+    "surface": "#ffffff",
+    "line": "#c9c5c1",
+    "fontHeading": "\"Newsreader\", Georgia, serif",
+    "fontBody": "\"Newsreader\", Georgia, serif",
+    "radius": "0px"
+  }
+}
