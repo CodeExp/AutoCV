@@ -32,6 +32,9 @@ The first start also downloads Electron, so it takes longer. "Charger l'exemple"
 | `npm test` | Run the tests |
 | `npm run examples` | Build an example website for each theme in `examples-dist/` |
 | `npm run build` | Check the types and build the interface |
+| `npm run package` | Create the installer for your system in `release/` |
+
+Publishing a release on GitHub creates the installers for Windows, macOS and Linux and attaches them to it.
 
 ## Planned features
 
