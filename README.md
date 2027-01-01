@@ -10,6 +10,7 @@ AutoCV is a desktop application, with its interface in French. Your data stays o
 - **Themes**: the same colours and fonts for the CV, the letter and the website. A theme is plain CSS, installed from a ZIP file.
 - **Website**: a small static site made from your career, with your projects and a contact page. AutoCV sends it to your web host by FTP, to a git repository (GitHub, GitLab or Codeberg Pages), or to a folder.
 - **Plugins**: more screens, installed from a ZIP file. Each one runs isolated and only gets the access shown before installation.
+- **Coaching** (included plugin): a job search journey with missions and badges, interview practice and first weeks at work.
 
 ## Getting started
 
@@ -30,6 +31,7 @@ The first start also downloads Electron, so it takes longer. "Charger l'exemple"
 | `npm run dev` | Open the application and update it as the code changes |
 | `npm test` | Run the tests |
 | `npm run examples` | Build an example website for each theme in `examples-dist/` |
+| `npm run build` | Check the types and build the interface |
 
 ## Planned features
 
@@ -60,7 +62,7 @@ Ideas, feedback and documentation improvements are welcome.
 3. Make your change, keeping each pull request to one subject.
 4. Open a pull request against `master` that explains what changes and why, with a link to the related issue if there is one.
 
-Before you open it, check that `npm test` and `npm run build` pass.
+Before opening the pull request, run `npm test` and `npm run build`, which also checks the types.
 
 ## License
 
